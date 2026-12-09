@@ -231,7 +231,7 @@ function renderExamLock(){
  el('exam-lock-form').onsubmit=async ev=>{
  ev.preventDefault();const id=examId,input=el('exam-lock-password'),error=el('exam-lock-error');
  const value=input.value;input.value='';
- if(value!=='914921'){error.textContent='비밀번호가 올바르지 않습니다.';input.focus();return}
+ if(value!=='0501'){error.textContent='비밀번호가 올바르지 않습니다.';input.focus();return}
  unlockedExams.add(id);try{sessionStorage.setItem('lsh-exam-unlock-v1:'+id,'yes')}catch(e){}
  if(examId===id)render();
  };
