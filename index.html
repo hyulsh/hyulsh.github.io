@@ -111,7 +111,7 @@ const el=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getExam=id=>exams.find(e=>e.id===id);
 const getSubject=id=>subjects.find(s=>s.id===id);
-const questions=id=>{const list=data.filter(q=>q.year===id);return id==='is-2020'||id==='is-2023'?list.sort((a,b)=>Number(!a.choices)-Number(!b.choices)||a.n-b.n):list};
+const questions=id=>{const list=data.filter(q=>q.year===id);return id==='is-2020'?list.sort((a,b)=>Number(!a.choices)-Number(!b.choices)||a.n-b.n):id==='is-2023'?list.sort((a,b)=>a.n-b.n):list};
 const key=(id,n)=>getExam(id)?.subject==='cpp'?id+'-'+n:getExam(id)?.subject+'-'+id+'-'+n;
 function record(id,n){return state[key(id,n)]??=( {text:'',mark:'',cells:[]} )}
 function save(){try{localStorage.setItem('cpp-final-v1',JSON.stringify(state))}catch(e){}}
